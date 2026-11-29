@@ -14,7 +14,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { supplierDirectoryQueryOptions } from "@/lib/supplier-queries";
-import { getStockStatus } from "@/lib/inventory";
+import { getStockStatus } from "../lib/inventory";
 import type { PublicSupplier } from "@/lib/suppliers.functions";
 
 export const Route = createFileRoute("/")({

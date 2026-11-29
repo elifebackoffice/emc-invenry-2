@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep shared stock-status classification in `src/lib/inventory.ts` so supplier and inventory views apply the same thresholds.
+Keep `/admin` as the role-gated entry point for future management screens; browser checks improve navigation, while Supabase row-level policies remain the security boundary.

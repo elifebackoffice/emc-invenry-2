@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
-  validateSearch: (search: Record<string, unknown>) => ({ from: search.from === "admin" ? "admin" as const : "home" as const }),
+  validateSearch: (search: Record<string, unknown>) => ({ from: search["from"] === "admin" ? "admin" as const : "home" as const }),
   head: () => ({
     meta: [
       { title: "Sign in | Supply Ledger" },
@@ -67,7 +67,7 @@ function AuthPage() {
           },
         });
         if (signUpError) throw signUpError;
-        if (!data.session) {
+        if (!data.session || !data.user) {
           setMessage("Check your email to confirm your account, then sign in.");
         } else {
           const destination = await signedInDestination(data.user.id, "home");

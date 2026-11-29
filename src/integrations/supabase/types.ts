@@ -217,6 +217,7 @@ export type Database = {
     Functions: {
       adjust_inventory: {
         Args: {
+          _actor_user_id: string
           _item_id: string
           _movement_type: Database["public"]["Enums"]["inventory_movement_type"]
           _notes?: string

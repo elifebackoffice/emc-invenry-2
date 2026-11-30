@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_permissions: {
+        Row: {
+          created_at: string
+          granted_by: string | null
+          permission_key: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          granted_by?: string | null
+          permission_key: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          granted_by?: string | null
+          permission_key?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       catalog_items: {
         Row: {
           category: string | null
@@ -225,6 +249,23 @@ export type Database = {
           _reference_number?: string
         }
         Returns: string
+      }
+      has_admin_permission: {
+        Args: { _permission_key: string }
+        Returns: boolean
+      }
+      is_project_super_admin: { Args: never; Returns: boolean }
+      set_admin_access: {
+        Args: {
+          _grant_admin: boolean
+          _permission_keys: string[]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      user_has_admin_permission: {
+        Args: { _permission_key: string; _user_id: string }
+        Returns: boolean
       }
     }
     Enums: {

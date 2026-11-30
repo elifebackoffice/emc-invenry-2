@@ -258,6 +258,7 @@ export type Database = {
       set_admin_access: {
         Args: {
           _grant_admin: boolean
+          _granted_by: string
           _permission_keys: string[]
           _user_id: string
         }

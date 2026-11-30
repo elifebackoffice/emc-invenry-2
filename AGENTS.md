@@ -31,3 +31,4 @@ use the editor.
 
 Keep shared stock-status classification in `src/lib/inventory.ts` so supplier and inventory views apply the same thresholds.
 Keep `/admin` as the role-gated entry point for future management screens; browser checks improve navigation, while Supabase row-level policies remain the security boundary.
+Route privileged administrator invitations and access changes through authenticated TanStack server functions that verify the Super Admin permission; keep database row policies and function grants as the final authorization boundary.
